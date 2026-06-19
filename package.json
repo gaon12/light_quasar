@@ -1,0 +1,16 @@
+{
+  "name": "light-quasar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Chrome extension and Puppeteer profiler for making Quasarzone lighter without removing ads or sponsored areas.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "profile": "node scripts/profile.mjs",
+    "profile:headed": "node scripts/profile.mjs --headed",
+    "profile:fast": "node scripts/profile.mjs --fast"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.10.2"
+  }
+}
