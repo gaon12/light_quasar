@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - "codex/**"
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version: 20.19.0
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Verify bundled Chrome
+        run: google-chrome --version
+
+      - name: Run deterministic quality and security gates
+        run: npm run ci
