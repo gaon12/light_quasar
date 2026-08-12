@@ -7,7 +7,7 @@
     {
       "matches": ["https://quasarzone.com/*", "https://www.quasarzone.com/*"],
       "css": ["src/styles.css"],
-      "js": ["src/content.js"],
+      "js": ["src/optimizer-core.js", "src/content.js"],
       "run_at": "document_start"
     }
   ]

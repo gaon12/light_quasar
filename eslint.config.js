@@ -18,11 +18,22 @@ export default [
     },
   },
   {
-    files: ["test/**/*.mjs", "*.config.js"],
+    files: ["*.config.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
       globals: globals.node,
+    },
+  },
+  {
+    files: ["test/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+      },
     },
   },
   {
