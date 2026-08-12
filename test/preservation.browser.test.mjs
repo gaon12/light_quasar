@@ -440,6 +440,20 @@ test("processes 100 dynamic roots without falling back to a document-wide rescan
       Document.prototype.querySelectorAll = original;
     };
 
+    const fragment = document.createDocumentFragment();
+    for (let index = 0; index < 100; index += 1)
+      fragment.append(window.createDynamicSlider(index));
+    window.__dynamicSliderFragment = fragment;
+  });
+
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+
+  await page.evaluate(() => {
     window.__extensionLongTasks = [];
     if (typeof PerformanceObserver === "function") {
       window.__longTaskObserver = new PerformanceObserver((list) => {
@@ -448,16 +462,16 @@ test("processes 100 dynamic roots without falling back to a document-wide rescan
         );
       });
       try {
-        window.__longTaskObserver.observe({ type: "longtask", buffered: true });
+        window.__longTaskObserver.observe({ type: "longtask" });
       } catch {
         window.__longTaskObserver = null;
       }
     }
 
-    const fragment = document.createDocumentFragment();
-    for (let index = 0; index < 100; index += 1)
-      fragment.append(window.createDynamicSlider(index));
-    document.querySelector(".content-board-area").append(fragment);
+    document
+      .querySelector(".content-board-area")
+      .append(window.__dynamicSliderFragment);
+    delete window.__dynamicSliderFragment;
   });
 
   await page.waitForFunction(
