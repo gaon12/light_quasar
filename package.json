@@ -18,6 +18,7 @@
     "test": "node --test --test-concurrency=1",
     "check": "npm run lint && npm run format:check && npm test",
     "ci": "npm run check && npm run audit",
+    "package:extension": "node scripts/package-extension.mjs",
     "profile": "node scripts/profile.mjs",
     "profile:headed": "node scripts/profile.mjs --headed",
     "profile:fast": "node scripts/profile.mjs --fast"
