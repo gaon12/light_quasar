@@ -3,7 +3,8 @@
 
   const root = document.documentElement;
   root.classList.add("qz-lite-enabled");
-  const blankImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3C/svg%3E";
+  const blankImage =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3C/svg%3E";
   let lazyImageObserver = null;
   let nativeImageCount = 0;
   const optimizedOriginalImages = new WeakSet();
@@ -45,13 +46,17 @@
       tryRender();
     }
 
-    window.addEventListener("load", () => window.setTimeout(tryRender, 700), { once: true });
+    window.addEventListener("load", () => window.setTimeout(tryRender, 700), {
+      once: true,
+    });
   }
 
   function collectHomeModel() {
     const logo =
-      firstVisibleImage((img) => /assets\/images\/.+\.svg/.test(img.src) && inRect(img, { yMax: 160 })) ||
-      null;
+      firstVisibleImage(
+        (img) =>
+          /assets\/images\/.+\.svg/.test(img.src) && inRect(img, { yMax: 160 }),
+      ) || null;
 
     const ads = collectAds();
     const shortcuts = collectShortcuts();
@@ -60,11 +65,13 @@
 
     return {
       logo: logo ? imageData(logo) : null,
-      topText: firstVisibleLink((a) => inRect(a, { yMax: 32 }))?.textContent?.trim() || "",
+      topText:
+        firstVisibleLink((a) => inRect(a, { yMax: 32 }))?.textContent?.trim() ||
+        "",
       ads,
       shortcuts,
       items,
-      boardLinks
+      boardLinks,
     };
   }
 
@@ -77,7 +84,9 @@
       const href = toAbs(link?.getAttribute("href") || "");
       const src = toAbs(img.currentSrc || img.src);
       const rect = img.getBoundingClientRect();
-      const adLike = /ads\.quasarzone|contentsfeed|RealMedia|Creatives/i.test(`${href} ${src}`);
+      const adLike = /ads\.quasarzone|contentsfeed|RealMedia|Creatives/i.test(
+        `${href} ${src}`,
+      );
 
       if (!adLike || seen.has(src)) continue;
       seen.add(src);
@@ -89,14 +98,14 @@
         zone: classifyAd(rect),
         rail: rect.x < window.innerWidth / 2 ? "left" : "right",
         width: Math.round(rect.width),
-        height: Math.round(rect.height)
+        height: Math.round(rect.height),
       });
     }
 
     return [
       ...ads.filter((ad) => ad.zone === "top").slice(0, 1),
       ...ads.filter((ad) => ad.zone === "side").slice(0, 2),
-      ...ads.filter((ad) => ad.zone === "panel").slice(0, 2)
+      ...ads.filter((ad) => ad.zone === "panel").slice(0, 2),
     ];
   }
 
@@ -113,7 +122,7 @@
       ["핫딜", "/bbs/qb_saleinfo"],
       ["조립/견적", "/bbs/qf_hwjoin"],
       ["CPU", "/bbs/qf_cmr"],
-      ["그래픽카드", "/bbs/qf_vga"]
+      ["그래픽카드", "/bbs/qf_vga"],
     ];
 
     const rows = [];
@@ -130,7 +139,9 @@
       if (rows.length >= 6) break;
     }
 
-    return rows.length >= 4 ? rows : fallback.map(([text, href]) => ({ text, href: toAbs(href) }));
+    return rows.length >= 4
+      ? rows
+      : fallback.map(([text, href]) => ({ text, href: toAbs(href) }));
   }
 
   function collectContentItems() {
@@ -142,7 +153,9 @@
       if (!/\/bbs\/.+\/views\//.test(href) || seen.has(href)) continue;
 
       const img = a.querySelector("img");
-      const text = cleanText(a.textContent || img?.closest("a")?.textContent || "");
+      const text = cleanText(
+        a.textContent || img?.closest("a")?.textContent || "",
+      );
       if (!img || !text) continue;
 
       const rect = a.getBoundingClientRect();
@@ -152,7 +165,7 @@
       items.push({
         title: text,
         href,
-        image: imageData(img)
+        image: imageData(img),
       });
 
       if (items.length >= 36) break;
@@ -197,11 +210,22 @@
     const header = el("header", "qzl-header");
     header.append(
       link("/", "qzl-menu", "\u2630"),
-      mediaLink(model.logo?.href || "/", model.logo?.src, "QUASARZONE", "qzl-logo", { eager: true })
+      mediaLink(
+        model.logo?.href || "/",
+        model.logo?.src,
+        "QUASARZONE",
+        "qzl-logo",
+        { eager: true },
+      ),
     );
 
     const topAd = model.ads.find((ad) => ad.zone === "top");
-    if (topAd) header.append(mediaLink(topAd.href, topAd.src, topAd.alt, "qzl-top-ad", { eager: true }));
+    if (topAd)
+      header.append(
+        mediaLink(topAd.href, topAd.src, topAd.alt, "qzl-top-ad", {
+          eager: true,
+        }),
+      );
 
     header.append(link("/notifications", "qzl-bell", "\u25CB"));
 
@@ -215,27 +239,40 @@
       ["질문/토론", "/bbs/qf_cmr"],
       ["커뮤니티", "/bbs/qb_free"],
       ["핫딜/장터", "/bbs/qb_saleinfo"],
-      ["라이브방송", "/bbs/qsz_live"]
+      ["라이브방송", "/bbs/qsz_live"],
     ].forEach(([text, href]) => nav.append(link(href, "", text)));
 
     const recent = el("section", "qzl-recent");
-    recent.append(textEl("strong", "최근 방문"), textEl("span", "\u2039"), textEl("span", "\u203A"));
+    recent.append(
+      textEl("strong", "최근 방문"),
+      textEl("span", "\u2039"),
+      textEl("span", "\u203A"),
+    );
 
     const tools = el("section", "qzl-tools");
     tools.append(renderSearch());
-    model.shortcuts.forEach((item) => tools.append(link(item.href, "qzl-chip", item.text)));
+    model.shortcuts.forEach((item) =>
+      tools.append(link(item.href, "qzl-chip", item.text)),
+    );
 
     const layout = el("main", "qzl-layout");
     const content = el("section", "qzl-content");
     const contentHeader = el("div", "qzl-section-head");
-    contentHeader.append(textEl("h1", "콘텐츠"), ...["최신", "인기", "벤치", "기획", "리포트", "라방"].map((text) => textEl("span", text)));
+    contentHeader.append(
+      textEl("h1", "콘텐츠"),
+      ...["최신", "인기", "벤치", "기획", "리포트", "라방"].map((text) =>
+        textEl("span", text),
+      ),
+    );
 
     const lead = el("div", "qzl-lead");
     const grid = el("div", "qzl-grid");
     model.items.slice(0, 4).forEach((item) => grid.append(renderCard(item)));
 
     const headlines = el("div", "qzl-headlines");
-    model.items.slice(4, 8).forEach((item) => headlines.append(renderRow(item)));
+    model.items
+      .slice(4, 8)
+      .forEach((item) => headlines.append(renderRow(item)));
     lead.append(grid, headlines);
 
     const deferred = el("section", "qzl-deferred");
@@ -245,7 +282,10 @@
     aside.append(renderLoginBox(model.logo));
     aside.append(renderQuickActions());
     const panelAds = model.ads.filter((ad) => ad.zone === "panel");
-    const fallbackPanelAds = panelAds.length > 0 ? panelAds : model.ads.filter((ad) => ad.zone === "side").slice(-1);
+    const fallbackPanelAds =
+      panelAds.length > 0
+        ? panelAds
+        : model.ads.filter((ad) => ad.zone === "side").slice(-1);
     fallbackPanelAds.slice(0, 1).forEach((ad) => {
       aside.append(mediaLink(ad.href, ad.src, ad.alt, "qzl-panel-ad"));
     });
@@ -270,13 +310,19 @@
 
   function renderCard(item) {
     const card = link(item.href, "qzl-card");
-    card.append(image(item.image.src, item.image.alt || item.title), textEl("strong", item.title));
+    card.append(
+      image(item.image.src, item.image.alt || item.title),
+      textEl("strong", item.title),
+    );
     return card;
   }
 
   function renderRow(item) {
     const row = link(item.href, "qzl-row");
-    row.append(image(item.image.src, item.image.alt || item.title), textEl("span", item.title));
+    row.append(
+      image(item.image.src, item.image.alt || item.title),
+      textEl("span", item.title),
+    );
     return row;
   }
 
@@ -294,21 +340,28 @@
     const titles = ["게임", "데스크 셋업", "핫딜", "커뮤니티", "뉴스"];
     const groups = [];
 
-    for (let index = 0; index < items.length && groups.length < titles.length; index += 4) {
+    for (
+      let index = 0;
+      index < items.length && groups.length < titles.length;
+      index += 4
+    ) {
       const slot = el("section", "qzl-lazy-slot");
       host.append(slot);
       groups.push({
         slot,
         title: titles[groups.length],
         items: items.slice(index, index + 4),
-        rendered: false
+        rendered: false,
       });
     }
 
     const render = (group) => {
       if (group.rendered || group.items.length === 0) return;
       group.rendered = true;
-      group.slot.replaceChildren(textEl("h2", group.title), renderDeferredGrid(group.items));
+      group.slot.replaceChildren(
+        textEl("h2", group.title),
+        renderDeferredGrid(group.items),
+      );
     };
 
     const clear = (group) => {
@@ -319,7 +372,8 @@
 
     const syncGroup = (group) => {
       const rect = group.slot.getBoundingClientRect();
-      const nearViewport = rect.top < window.innerHeight + 240 && rect.bottom > -240;
+      const nearViewport =
+        rect.top < window.innerHeight + 240 && rect.bottom > -240;
 
       if (nearViewport) {
         render(group);
@@ -332,12 +386,15 @@
 
     if ("IntersectionObserver" in window) {
       const groupBySlot = new Map(groups.map((group) => [group.slot, group]));
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const group = groupBySlot.get(entry.target);
-          if (group) syncGroup(group);
-        });
-      }, { rootMargin: "240px 0px" });
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const group = groupBySlot.get(entry.target);
+            if (group) syncGroup(group);
+          });
+        },
+        { rootMargin: "240px 0px" },
+      );
       groups.forEach((group) => observer.observe(group.slot));
     }
 
@@ -358,9 +415,13 @@
   }
 
   function installCostGuards(shell) {
-    shell.querySelectorAll(".qzl-card, .qzl-row, .qzl-box, .qzl-panel-ad, .qzl-lazy-slot").forEach((element) => {
-      element.classList.add("qzl-cost-guard");
-    });
+    shell
+      .querySelectorAll(
+        ".qzl-card, .qzl-row, .qzl-box, .qzl-panel-ad, .qzl-lazy-slot",
+      )
+      .forEach((element) => {
+        element.classList.add("qzl-cost-guard");
+      });
   }
 
   function renderDeferredGrid(items) {
@@ -374,7 +435,7 @@
     box.append(
       textEl("strong", "퀘이사존"),
       renderLoginButton(logo),
-      renderAccountLinks()
+      renderAccountLinks(),
     );
     return box;
   }
@@ -392,7 +453,7 @@
     const row = el("div", "qzl-account-links");
     row.append(
       link("/member/find", "", "아이디/비밀번호 찾기"),
-      link("/register", "", "회원가입")
+      link("/register", "", "회원가입"),
     );
     return row;
   }
@@ -401,7 +462,7 @@
     const row = el("section", "qzl-actions");
     row.append(
       link("/attendance", "qzl-action", "출석체크"),
-      link("/bbs/qf_cmr", "qzl-action qzl-action-hot", "질문하기")
+      link("/bbs/qf_cmr", "qzl-action qzl-action-hot", "질문하기"),
     );
     return row;
   }
@@ -423,10 +484,17 @@
   function renderSideRails(ads) {
     const rails = el("div", "qzl-rails");
     const left = ads.find((ad) => ad.rail === "left");
-    const right = ads.find((ad) => ad.rail === "right") || ads.find((ad) => ad !== left);
+    const right =
+      ads.find((ad) => ad.rail === "right") || ads.find((ad) => ad !== left);
 
-    if (left) rails.append(mediaLink(left.href, left.src, left.alt, "qzl-rail qzl-rail-left"));
-    if (right) rails.append(mediaLink(right.href, right.src, right.alt, "qzl-rail qzl-rail-right"));
+    if (left)
+      rails.append(
+        mediaLink(left.href, left.src, left.alt, "qzl-rail qzl-rail-left"),
+      );
+    if (right)
+      rails.append(
+        mediaLink(right.href, right.src, right.alt, "qzl-rail qzl-rail-right"),
+      );
 
     return rails;
   }
@@ -466,14 +534,20 @@
     };
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => process(), { once: true });
+      document.addEventListener("DOMContentLoaded", () => process(), {
+        once: true,
+      });
     } else {
       process();
     }
 
-    window.addEventListener("load", () => {
-      process();
-    }, { once: true });
+    window.addEventListener(
+      "load",
+      () => {
+        process();
+      },
+      { once: true },
+    );
 
     if (pageKind !== "view" && "MutationObserver" in window) {
       const observer = new MutationObserver((records) => {
@@ -483,7 +557,10 @@
           });
         }
       });
-      observer.observe(document.documentElement, { childList: true, subtree: true });
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+      });
     }
   }
 
@@ -495,7 +572,8 @@
 
   function forEachElement(scope, selector, callback) {
     if (!scope?.querySelectorAll) return;
-    if (scope.nodeType === Node.ELEMENT_NODE && scope.matches(selector)) callback(scope);
+    if (scope.nodeType === Node.ELEMENT_NODE && scope.matches(selector))
+      callback(scope);
     scope.querySelectorAll(selector).forEach(callback);
   }
 
@@ -509,7 +587,8 @@
 
       img.loading = "lazy";
       if (nativeImageCount <= 8) img.fetchPriority = "high";
-      if (pageKind === "view" && nativeImageCount > 12) img.fetchPriority = "low";
+      if (pageKind === "view" && nativeImageCount > 12)
+        img.fetchPriority = "low";
     });
 
     forEachElement(scope, "iframe", (frame) => {
@@ -526,29 +605,38 @@
   }
 
   function installOriginalCostGuards(scope = document) {
-    forEachElement(scope, [
-      ".list-wrap",
-      ".list-wrap > ul > li",
-      ".reply-list",
-      ".reply-list-inner",
-      ".board-info-wrap",
-      ".right-cont",
-      ".content-board-area",
-      ".view-content",
-      ".se-main-container",
-      "table.__se_tbl",
-      ".banner-wrapper"
-    ].join(","), (element) => {
-      if (element.closest(".qzl-shell") || guardedOriginalElements.has(element)) return;
+    forEachElement(
+      scope,
+      [
+        ".list-wrap",
+        ".list-wrap > ul > li",
+        ".reply-list",
+        ".reply-list-inner",
+        ".board-info-wrap",
+        ".right-cont",
+        ".content-board-area",
+        ".view-content",
+        ".se-main-container",
+        "table.__se_tbl",
+        ".banner-wrapper",
+      ].join(","),
+      (element) => {
+        if (
+          element.closest(".qzl-shell") ||
+          guardedOriginalElements.has(element)
+        )
+          return;
 
-      const rect = element.getBoundingClientRect();
-      const isLarge = rect.height >= 120 || element.children.length >= 4;
-      const isOffscreen = rect.top > window.innerHeight + 240 || rect.bottom < -160;
-      if (!isLarge || !isOffscreen) return;
+        const rect = element.getBoundingClientRect();
+        const isLarge = rect.height >= 120 || element.children.length >= 4;
+        const isOffscreen =
+          rect.top > window.innerHeight + 240 || rect.bottom < -160;
+        if (!isLarge || !isOffscreen) return;
 
-      guardedOriginalElements.add(element);
-      element.classList.add("qzl-native-cost-guard");
-    });
+        guardedOriginalElements.add(element);
+        element.classList.add("qzl-native-cost-guard");
+      },
+    );
   }
 
   function stopPageWork() {
@@ -567,16 +655,20 @@
   }
 
   function pruneHead() {
-    document.head?.querySelectorAll("script, style, link, meta").forEach((node) => {
-      node.remove();
-    });
+    document.head
+      ?.querySelectorAll("script, style, link, meta")
+      .forEach((node) => {
+        node.remove();
+      });
     cleanupForeignEmbeds();
   }
 
   function cleanupForeignEmbeds() {
-    document.querySelectorAll("iframe, object, embed, script, style, link, meta").forEach((node) => {
-      if (!node.closest(".qzl-shell")) node.remove();
-    });
+    document
+      .querySelectorAll("iframe, object, embed, script, style, link, meta")
+      .forEach((node) => {
+        if (!node.closest(".qzl-shell")) node.remove();
+      });
   }
 
   function watchForeignEmbeds() {
@@ -584,18 +676,28 @@
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) {
           if (!(node instanceof Element)) continue;
-          if (node.matches("iframe, object, embed, script, style, link, meta") && !node.closest(".qzl-shell")) {
+          if (
+            node.matches("iframe, object, embed, script, style, link, meta") &&
+            !node.closest(".qzl-shell")
+          ) {
             node.remove();
             continue;
           }
-          node.querySelectorAll?.("iframe, object, embed, script, style, link, meta").forEach((embed) => {
-            if (!embed.closest(".qzl-shell")) embed.remove();
-          });
+          node
+            .querySelectorAll?.(
+              "iframe, object, embed, script, style, link, meta",
+            )
+            .forEach((embed) => {
+              if (!embed.closest(".qzl-shell")) embed.remove();
+            });
         }
       }
     });
 
-    observer.observe(document.documentElement, { childList: true, subtree: true });
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
     window.setTimeout(() => observer.disconnect(), 10000);
   }
 
@@ -618,7 +720,12 @@
   function isVisible(element) {
     const rect = element.getBoundingClientRect();
     const style = getComputedStyle(element);
-    return rect.width > 18 && rect.height > 12 && style.display !== "none" && style.visibility !== "hidden";
+    return (
+      rect.width > 18 &&
+      rect.height > 12 &&
+      style.display !== "none" &&
+      style.visibility !== "hidden"
+    );
   }
 
   function inRect(element, bounds) {
@@ -635,12 +742,14 @@
     return {
       src: toAbs(img.currentSrc || img.src),
       alt: img.alt || "",
-      href: toAbs(img.closest("a")?.getAttribute("href") || "/")
+      href: toAbs(img.closest("a")?.getAttribute("href") || "/"),
     };
   }
 
   function cleanText(text) {
-    return String(text || "").replace(/\s+/g, " ").trim();
+    return String(text || "")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   function toAbs(url) {
@@ -680,7 +789,9 @@
       img.src = src;
       img.loading = "eager";
       img.fetchPriority = "high";
-      img.addEventListener("load", () => img.classList.add("qzl-loaded"), { once: true });
+      img.addEventListener("load", () => img.classList.add("qzl-loaded"), {
+        once: true,
+      });
       return img;
     }
 
@@ -696,8 +807,12 @@
     const load = () => {
       const src = img.dataset.src;
       if (!src) return;
-      img.addEventListener("load", () => img.classList.add("qzl-loaded"), { once: true });
-      img.addEventListener("error", () => img.classList.add("qzl-error"), { once: true });
+      img.addEventListener("load", () => img.classList.add("qzl-loaded"), {
+        once: true,
+      });
+      img.addEventListener("error", () => img.classList.add("qzl-error"), {
+        once: true,
+      });
       img.src = src;
       img.removeAttribute("data-src");
     };
@@ -713,19 +828,26 @@
   function getLazyImageObserver() {
     if (lazyImageObserver) return lazyImageObserver;
 
-    lazyImageObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const img = entry.target;
-        lazyImageObserver.unobserve(img);
-        const src = img.dataset.src;
-        if (!src) continue;
-        img.addEventListener("load", () => img.classList.add("qzl-loaded"), { once: true });
-        img.addEventListener("error", () => img.classList.add("qzl-error"), { once: true });
-        img.src = src;
-        img.removeAttribute("data-src");
-      }
-    }, { rootMargin: "420px 0px" });
+    lazyImageObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const img = entry.target;
+          lazyImageObserver.unobserve(img);
+          const src = img.dataset.src;
+          if (!src) continue;
+          img.addEventListener("load", () => img.classList.add("qzl-loaded"), {
+            once: true,
+          });
+          img.addEventListener("error", () => img.classList.add("qzl-error"), {
+            once: true,
+          });
+          img.src = src;
+          img.removeAttribute("data-src");
+        }
+      },
+      { rootMargin: "420px 0px" },
+    );
 
     return lazyImageObserver;
   }

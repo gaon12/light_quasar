@@ -17,8 +17,14 @@ html.qz-lite-enabled img {
 
 .qzl-lazy-img,
 .qzl-lazy-slot:empty {
-  background:
-    linear-gradient(90deg, #262626 0%, #383838 46%, #444444 50%, #383838 54%, #262626 100%);
+  background: linear-gradient(
+    90deg,
+    #262626 0%,
+    #383838 46%,
+    #444444 50%,
+    #383838 54%,
+    #262626 100%
+  );
   background-size: 100% 100%;
 }
 
@@ -40,12 +46,14 @@ html.qzl-native-lite :where(.qzl-native-cost-guard) {
   contain-intrinsic-size: auto 240px;
 }
 
-html.qzl-native-lite :where(.slick-slide:not(.slick-active), [aria-hidden="true"]) {
+html.qzl-native-lite
+  :where(.slick-slide:not(.slick-active), [aria-hidden="true"]) {
   content-visibility: auto;
   contain-intrinsic-size: 1px 220px;
 }
 
-html.qzl-native-lite :where([class*="animate"], [class*="marquee"], [class*="ticker"]) {
+html.qzl-native-lite
+  :where([class*="animate"], [class*="marquee"], [class*="ticker"]) {
   animation-duration: 0.001ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
@@ -73,7 +81,14 @@ html.qzl-native-lite :where([class*="animate"], [class*="marquee"], [class*="tic
   filter: none !important;
 }
 
-.qzl-shell :where([class*="animate"], [class*="carousel"], [class*="marquee"], [class*="swiper"], [class*="ticker"]) {
+.qzl-shell
+  :where(
+    [class*="animate"],
+    [class*="carousel"],
+    [class*="marquee"],
+    [class*="swiper"],
+    [class*="ticker"]
+  ) {
   animation-duration: 0.001ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;

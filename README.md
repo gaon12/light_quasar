@@ -26,24 +26,24 @@ Light Quasar는 퀘이사존 웹사이트를 더 가볍게 보기 위한 비공�
 
 `npm run profile:fast`로 측정한 홈 화면 기준 결과입니다. 사이트 상태, 로그인 여부, 광고 응답, 브라우저 상태에 따라 숫자는 달라질 수 있습니다.
 
-| 항목 | 기본 사이트 | Light Quasar | 변화 |
-| --- | ---: | ---: | ---: |
-| DOM nodes | 6,811 | 146 | -97.9% |
-| JS heap used | 57.7 MB | 29.8 MB | -48.3% |
-| Layout count | 296 | 165 | -44.3% |
-| Recalc style count | 1,694 | 317 | -81.3% |
-| Task duration | 20.728 | 13.775 | -33.5% |
-| Resources | 655 | 556 | -15.1% |
-| Encoded resource bytes | 13.0 MB | 11.5 MB | -11.5% |
+| 항목                   | 기본 사이트 | Light Quasar |   변화 |
+| ---------------------- | ----------: | -----------: | -----: |
+| DOM nodes              |       6,811 |          146 | -97.9% |
+| JS heap used           |     57.7 MB |      29.8 MB | -48.3% |
+| Layout count           |         296 |          165 | -44.3% |
+| Recalc style count     |       1,694 |          317 | -81.3% |
+| Task duration          |      20.728 |       13.775 | -33.5% |
+| Resources              |         655 |          556 | -15.1% |
+| Encoded resource bytes |     13.0 MB |      11.5 MB | -11.5% |
 
 홈 화면은 현재 상단 viewport와 스크롤 중에도 대체로 130-190개 수준의 DOM을 유지했습니다. 게시판/본문/핫딜 페이지는 원본 UI 안정성을 우선해 DOM을 강제로 500개 이하로 줄이지 않고, lazy load와 렌더링 비용 감소 중심으로 처리합니다.
 
 추가 spot check 결과입니다.
 
-| 페이지 | DOM | JS heap | Recalc style | Script duration | Task duration | Resources |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 게시판 목록 | +0.5% | -14.3% | -40.9% | -55.3% | -52.1% | -26.6% |
-| 본문 | 0.0% | -27.3% | -55.8% | -42.4% | -16.9% | +25.2% |
+| 페이지      |   DOM | JS heap | Recalc style | Script duration | Task duration | Resources |
+| ----------- | ----: | ------: | -----------: | --------------: | ------------: | --------: |
+| 게시판 목록 | +0.5% |  -14.3% |       -40.9% |          -55.3% |        -52.1% |    -26.6% |
+| 본문        |  0.0% |  -27.3% |       -55.8% |          -42.4% |        -16.9% |    +25.2% |
 
 본문 페이지의 resource count와 encoded bytes는 샘플에 따라 증가할 수 있어 추가 개선 대상입니다. UI 안정성을 해치지 않는 선에서 iframe/media 우선순위 조정과 본문 하단 영역의 더 정교한 lazy 처리 여지가 있습니다.
 
