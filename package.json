@@ -5,12 +5,28 @@
   "description": "A Chrome extension and Puppeteer profiler for making Quasarzone lighter without removing ads or sponsored areas.",
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint extension scripts test *.config.js",
+    "lint:css": "stylelint \"extension/**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test",
+    "check": "npm run lint && npm run format:check && npm test",
     "profile": "node scripts/profile.mjs",
     "profile:headed": "node scripts/profile.mjs --headed",
     "profile:fast": "node scripts/profile.mjs --fast"
   },
   "devDependencies": {
-    "puppeteer-core": "^24.10.2"
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "prettier": "^3.9.6",
+    "puppeteer-core": "^24.10.2",
+    "stylelint": "^17.14.1",
+    "stylelint-config-standard": "^40.0.0"
   }
 }
