@@ -46,4 +46,6 @@ test("every manifest content-script asset exists inside the extension", async ()
 
 test("package and extension versions stay synchronized", () => {
   assert.equal(manifest.version, packageJson.version);
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+  assert.ok(manifest.description.length <= 132);
 });

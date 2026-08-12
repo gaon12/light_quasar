@@ -1,8 +1,8 @@
 {
   "name": "light-quasar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A Chrome extension and Puppeteer profiler for making Quasarzone lighter without removing ads or sponsored areas.",
+  "description": "A preserving Chrome extension and verified profiler for offscreen Quasarzone carousel rendering.",
   "license": "MIT",
   "type": "module",
   "engines": {

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Light Quasar",
-  "version": "0.1.0",
-  "description": "Makes Quasarzone lighter while keeping the original site structure, ads, and sponsored areas visible.",
+  "version": "0.2.0",
+  "description": "Reduces rendering work for verified offscreen Quasarzone carousels while preserving the original DOM, ads, and sponsored content.",
   "content_scripts": [
     {
       "matches": ["https://quasarzone.com/*", "https://www.quasarzone.com/*"],
